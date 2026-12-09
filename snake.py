@@ -38,7 +38,7 @@ class Snake:
             y_new = self.segment[seg_num - 1].ycor()
             self.segment[seg_num].goto(x_new, y_new)
         self.segment[0].forward(MOVE_DISTANCE)
-        # segment[0].left(90)
+
     def up(self):
         if self.head.heading() != DOWN:
             self.head.setheading(UP)
