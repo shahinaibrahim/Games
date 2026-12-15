@@ -1,5 +1,8 @@
 from turtle import Turtle
-STARTING_POSITIONS = [(0, 0), (-20, 0), (-40, 0)]
+import time
+STARTING_POSITIONS = [(60,250),(40,250),(20,250),(0,250),(-20,250),(-40,250)]
+#[(0, 0), (-20, 0), (-40, 0)]
+MOVE_DISTANCE = 10
 MOVE_DISTANCE=20
 UP=90
 DOWN=270
@@ -38,7 +41,7 @@ class Snake:
             y_new = self.segment[seg_num - 1].ycor()
             self.segment[seg_num].goto(x_new, y_new)
         self.segment[0].forward(MOVE_DISTANCE)
-        # segment[0].left(90)
+
     def up(self):
         if self.head.heading() != DOWN:
             self.head.setheading(UP)
@@ -51,3 +54,18 @@ class Snake:
     def left(self):
         if self.head.heading() != RIGHT:
             self.head.setheading(LEFT)
+
+    def blink(self, screen, times=4, speed=0.25):
+        for _ in range(times):
+            for seg in self.segment:
+                seg.hideturtle()
+            screen.update()
+            time.sleep(speed)
+
+            for seg in self.segment:
+                seg.showturtle()
+            screen.update()
+            time.sleep(speed)
+
+
+

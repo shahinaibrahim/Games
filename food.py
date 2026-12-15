@@ -8,7 +8,7 @@ class Food(Turtle):
         self.penup()
         self.speed("fastest")
         self.shapesize(stretch_wid=0.5,stretch_len=0.5)
-        self.color("white")
+        self.color("red")
         self.refresh()
 
 
