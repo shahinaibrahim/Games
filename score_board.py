@@ -36,7 +36,7 @@ class Scoreboard(Turtle):
         over=Turtle()
         over.color("white")
         over.penup()
-        over.goto(0, -270)
+        over.goto(0, 240)
         over.hideturtle()
         over.write("GAME OVER",False,align=ALIGNMENT,font=(FONT))
 

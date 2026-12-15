@@ -44,12 +44,15 @@ while is_game_on:
     #Collision with wall
     if snake.head.xcor()>280 or snake.head.xcor()<-280 or snake.head.ycor()>280 or snake.head.ycor()<-280:
         score.game_over()
+        snake.blink(screen)
         score.reset_score()
+
         is_game_on=False
     #collision with tail
     for seg in snake.segment[1:]:
         if snake.head.distance(seg) < 15:
             score.game_over()
+            snake.blink(screen)
             score.reset_score()
             is_game_on=False
 
