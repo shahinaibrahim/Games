@@ -29,8 +29,7 @@ while len(guess_state)<50:
                 for state in all_states:
                         if state not in guess_state:
                                 missing.append(state)
-                missing_data=pandas.DataFrame(missing)
-                missing_data.to_csv("missing_data.csv")
+                # missing_data.to_csv("missing_data.csv")
                 print(missing)
                 break
 
